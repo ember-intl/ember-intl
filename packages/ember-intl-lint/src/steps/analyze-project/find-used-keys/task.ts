@@ -3,15 +3,23 @@ import { join } from 'node:path';
 
 import { parseFilePath } from '@codemod-utils/files';
 
-import type { Options, TranslationKey } from '../../../types/index.js';
+import type {
+  DependenciesInverse,
+  TranslationKey,
+} from '../../../types/index.js';
 import {
   inGjsGts,
   inHbs,
   inJsTs,
 } from '../../../utils/analyze-project/find-used-keys/index.js';
 
-export function task(filePath: string, options: Options): TranslationKey[] {
-  const { projectRoot } = options;
+type Data = {
+  dependenciesInverse: DependenciesInverse;
+  projectRoot: string;
+};
+
+export function task(filePath: string, data: Data): TranslationKey[] {
+  const { dependenciesInverse, projectRoot } = data;
 
   const file = readFileSync(join(projectRoot, filePath), 'utf8');
   const { ext } = parseFilePath(filePath);
@@ -19,7 +27,7 @@ export function task(filePath: string, options: Options): TranslationKey[] {
   switch (ext) {
     case '.gjs':
     case '.gts': {
-      return inGjsGts(file);
+      return inGjsGts(file, { dependenciesInverse });
     }
 
     case '.hbs': {
@@ -28,7 +36,7 @@ export function task(filePath: string, options: Options): TranslationKey[] {
 
     case '.js':
     case '.ts': {
-      return inJsTs(file);
+      return inJsTs(file, { dependenciesInverse });
     }
 
     default: {

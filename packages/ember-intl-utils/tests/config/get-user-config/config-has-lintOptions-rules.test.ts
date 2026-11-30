@@ -2,7 +2,7 @@ import { assert, loadFixture, normalizeFile, test } from '@codemod-utils/tests';
 
 import { getUserConfig } from '../../../src/config.js';
 
-test('src | config | get-user-config > config has lintOptions', async function () {
+test('src | config | get-user-config > config has lintOptions.rules', async function () {
   const inputProject = {
     'ember-intl.config.mjs': normalizeFile([
       `export default {`,
@@ -19,7 +19,8 @@ test('src | config | get-user-config > config has lintOptions', async function (
     ]),
   };
 
-  const projectRoot = 'tmp/utils/config/get-user-config/config-has-lintOptions';
+  const projectRoot =
+    'tmp/utils/config/get-user-config/config-has-lintOptions-rules';
 
   loadFixture(inputProject, { projectRoot });
 

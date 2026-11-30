@@ -18,6 +18,8 @@ type Options = {
   src: 'addon' | 'app' | 'src';
 };
 
+type DependenciesInverse = Map<string, Set<string>>;
+
 type IcuArguments = Record<IcuArgumentType, Set<string>>;
 
 type IcuArgumentType =
@@ -42,6 +44,7 @@ type Project = UpstreamProject & {
 
 export type {
   CodemodOptions,
+  DependenciesInverse,
   IcuArguments,
   IcuArgumentType,
   LintErrors,

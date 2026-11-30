@@ -23,6 +23,9 @@ type UserConfig = Partial<{
     translationsDir: string;
   }>;
   lintOptions: Partial<{
+    dependencies: Partial<
+      Record<'t' | 'tKey', { importName: string; importPath: string; }[]>
+    >;
     rules: Partial<Record<LintRule, boolean | LintRuleOptions>>;
   }>;
 }>;
@@ -76,6 +79,41 @@ For more information, see the [documentation site](https://ember-intl.github.io/
 
 
 ## lintOptions
+
+### dependencies
+
+To find the translation keys in use, `@ember-intl/lint` looks for imports from the `ember-intl` package:
+
+```ts
+// Named imports
+import { t, tKey } from 'ember-intl';
+
+// Default imports
+import t from 'ember-intl/helpers/t';
+import tKey from 'ember-intl/helpers/t-key';
+```
+
+If you have custom definitions of `t` and `tKey`, you can tell `@ember-intl/lint` to account for them in `*.{gjs,gts,js,ts}` files:
+
+```js
+export default {
+  lintOptions: {
+    dependencies: {
+      t: [{ importName: 't', importPath: 'my-app/utils/intl' }],
+      tKey: [{ importName: 'tKey', importPath: 'my-app/utils/intl' }],
+    },
+  },
+};
+```
+
+```ts
+/* app/utils/intl.ts */
+export function t(key: string): string { /* ... */ }
+export function tKey(key: string): string { /* ... */ }
+```
+
+For a default export, set the value of `importName` to `'default'`. Relative import paths are not supported.
+
 
 ### rules
 

@@ -217,11 +217,53 @@ The `lintOptions` object assumes the following shape and default values.
 
 ```ts [Signature]
 type LintOptions = {
+  dependencies: Record<'t' | 'tKey', DependencyOptions[]>;
   rules: Record<LintRule, boolean | LintRuleOptions>;
 };
 ```
 
 :::
+
+
+### dependencies
+
+To find the translation keys in use, `@ember-intl/lint` looks for imports from the `ember-intl` package:
+
+```ts {:no-line-numbers}
+// Named imports
+import { t, tKey } from 'ember-intl';
+
+// Default imports
+import t from 'ember-intl/helpers/t';
+import tKey from 'ember-intl/helpers/t-key';
+```
+
+If you have custom definitions of `t` and `tKey`, you can tell `@ember-intl/lint` to account for them in `*.{gjs,gts,js,ts}` files:
+
+::: code-group
+
+```ts [ember-intl.config.mts]{5-8}
+import type { UserConfig } from 'ember-intl/config';
+
+export default {
+  lintOptions: {
+    dependencies: {
+      t: [{ importName: 't', importPath: 'my-app/utils/intl' }],
+      tKey: [{ importName: 'tKey', importPath: 'my-app/utils/intl' }],
+    },
+  },
+} satisfies UserConfig;
+```
+
+```ts [app/utils/intl.ts]
+export function t(key: string): string { /* ... */ }
+export function tKey(key: string): string { /* ... */ }
+```
+
+:::
+
+For a default export, set the value of `importName` to `'default'`. Relative import paths are not supported.
+
 
 ### rules
 
