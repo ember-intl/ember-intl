@@ -24,7 +24,7 @@ type UserConfig = Partial<{
   }>;
   lintOptions: Partial<{
     dependencies: Partial<
-      Record<'t' | 'tKey', { importName: string; importPath: string }[]>
+      Record<'t' | 'tKey', { importName: string; importPath: string; }[]>
     >;
     rules: Partial<Record<LintRule, boolean | LintRuleOptions>>;
   }>;

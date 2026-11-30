@@ -224,48 +224,46 @@ type LintOptions = {
 
 :::
 
+
 ### dependencies
 
-To find the translation keys in use, the linter looks for these imports by default.
+To find the translation keys in use, `@ember-intl/lint` looks for imports from the `ember-intl` package:
 
-::: code-group
+```ts {:no-line-numbers}
+// Named imports
+import { t, tKey } from 'ember-intl';
 
-```ts [Default values]
-const defaultDependencies = {
-  t: [
-    { importName: 't', importPath: 'ember-intl' },
-    { importName: 'default', importPath: 'ember-intl/helpers/t' },
-  ],
-  tKey: [
-    { importName: 'tKey', importPath: 'ember-intl' },
-    { importName: 'default', importPath: 'ember-intl/helpers/t-key' },
-  ],
-};
+// Default imports
+import t from 'ember-intl/helpers/t';
+import tKey from 'ember-intl/helpers/t-key';
 ```
 
-:::
-
-If your project wraps `t` or `tKey`, list your own functions. They are added to the defaults.
+If you have custom definitions of `t` and `tKey`, you can tell `@ember-intl/lint` to account for them in `*.{gjs,gts,js,ts}` files:
 
 ::: code-group
 
-```ts [ember-intl.config.mts]{5-7}
+```ts [ember-intl.config.mts]{5-8}
 import type { UserConfig } from 'ember-intl/config';
 
 export default {
   lintOptions: {
     dependencies: {
       t: [{ importName: 't', importPath: 'my-app/utils/intl' }],
+      tKey: [{ importName: 'tKey', importPath: 'my-app/utils/intl' }],
     },
   },
 } satisfies UserConfig;
 ```
 
+```ts [app/utils/intl.ts]
+export function t(key: string): string { /* ... */ }
+export function tKey(key: string): string { /* ... */ }
+```
+
 :::
 
-Note, `importPath` is compared with the import as written (including the file extension, if any), so prefer the package name or a `#` alias over a relative path. `importName` is a named export or `'default'`.
+For a default export, set the value of `importName` to `'default'`. Relative import paths are not supported.
 
-The option applies to `.gjs`, `.gts`, `.js`, and `.ts` files. In `.hbs` files, the linter looks for `t` and `t-key` only. The key must be the first argument.
 
 ### rules
 
