@@ -15,8 +15,8 @@
     "lint:intl:fix": "ember-intl-lint --fix"
   },
   "devDependencies": {
-    "@ember-intl/lint": "^2.3.5",
-    "ember-intl": "^9.3.3",
+    "@ember-intl/lint": "^2.5.0",
+    "ember-intl": "^9.4.2",
     "ember-source": "~7.2.0"
   },
   "ember": {

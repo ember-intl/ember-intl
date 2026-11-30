@@ -5,11 +5,11 @@
     "ember-addon"
   ],
   "dependencies": {
-    "ember-intl": "^9.3.3"
+    "ember-intl": "^9.4.2"
   },
   "devDependencies": {
-    "@ember-intl/lint": "^2.3.5",
-    "@ember-intl/v1-compat": "^2.0.6",
+    "@ember-intl/lint": "^2.5.0",
+    "@ember-intl/v1-compat": "^2.0.8",
     "ember-source": "~6.12.0"
   },
   "ember": {
