@@ -1,5 +1,11 @@
 # my-v1-classic-app-with-lazy-loaded-translations
 
+## 1.9.8
+
+### Patch Changes
+
+- [#2244](https://github.com/ember-intl/ember-intl/pull/2244) Updated dependencies ([@ijlee2](https://github.com/ijlee2))
+
 ## 1.9.7
 
 ### Patch Changes

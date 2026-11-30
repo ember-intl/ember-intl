@@ -1,5 +1,12 @@
 # ember-intl
 
+## 9.4.2
+
+### Patch Changes
+
+- [#2244](https://github.com/ember-intl/ember-intl/pull/2244) Updated dependencies ([@ijlee2](https://github.com/ijlee2))
+- [#2207](https://github.com/ember-intl/ember-intl/pull/2207) Allowed @ember-intl/lint to account for custom t and tKey functions ([@johanrd](https://github.com/johanrd))
+
 ## 9.4.1
 
 ### Patch Changes

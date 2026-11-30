@@ -1,5 +1,12 @@
 # @ember-intl/update
 
+## 2.2.1
+
+### Patch Changes
+
+- [#2245](https://github.com/ember-intl/ember-intl/pull/2245) Updated latestVersions ([@ijlee2](https://github.com/ijlee2))
+- [#2244](https://github.com/ember-intl/ember-intl/pull/2244) Updated dependencies ([@ijlee2](https://github.com/ijlee2))
+
 ## 2.2.0
 
 ### Minor Changes
