@@ -1,6 +1,7 @@
 import { assert, normalizeFile, test } from '@codemod-utils/tests';
 
 import { inJsTs } from '../../../../../src/utils/analyze-project/find-used-keys/index.js';
+import { getDependenciesInverse } from '../../../../helpers/index.js';
 
 test('utils | analyze-project | find-used-keys | in-js > utility (1)', function () {
   const file = normalizeFile([
@@ -37,7 +38,9 @@ test('utils | analyze-project | find-used-keys | in-js > utility (1)', function 
     ``,
   ]);
 
-  const keys = inJsTs(file);
+  const keys = inJsTs(file, {
+    dependenciesInverse: getDependenciesInverse(),
+  });
 
   assert.deepStrictEqual(keys, ['key03', 'key04', 'key07', 'key08', 'key10']);
 });

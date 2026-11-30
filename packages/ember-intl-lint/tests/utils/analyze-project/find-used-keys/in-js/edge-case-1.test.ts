@@ -1,6 +1,7 @@
 import { assert, normalizeFile, test } from '@codemod-utils/tests';
 
 import { inJsTs } from '../../../../../src/utils/analyze-project/find-used-keys/index.js';
+import { getDependenciesInverse } from '../../../../helpers/index.js';
 
 test('utils | analyze-project | find-used-keys | in-js > edge case (1)', function () {
   const file = normalizeFile([
@@ -55,7 +56,9 @@ test('utils | analyze-project | find-used-keys | in-js > edge case (1)', functio
     ``,
   ]);
 
-  const keys = inJsTs(file);
+  const keys = inJsTs(file, {
+    dependenciesInverse: getDependenciesInverse(),
+  });
 
   assert.deepStrictEqual(keys, ['key06', 'key07', 'key08', 'key09', 'key10']);
 });

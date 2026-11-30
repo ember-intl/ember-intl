@@ -2,7 +2,7 @@ import { assert, normalizeFile, test } from '@codemod-utils/tests';
 
 import { inGjsGts } from '../../../../../src/utils/analyze-project/find-used-keys/index.js';
 
-test('utils | analyze-project | find-used-keys | in-gts > dependencies (1)', function () {
+test('utils | analyze-project | find-used-keys | in-gts > custom dependencies (1)', function () {
   const file = normalizeFile([
     `import { t, tKey } from 'ember-intl';`,
     `import { t as appT } from 'my-app/utils/intl';`,
@@ -16,13 +16,14 @@ test('utils | analyze-project | find-used-keys | in-gts > dependencies (1)', fun
     ``,
   ]);
 
-  const dependencies = {
-    t: [{ importName: 't', importPath: 'my-app/utils/intl' }],
-    tKey: [
-      { importName: 'tKey', importPath: 'ember-intl' },
-      { importName: 'default', importPath: 'ember-intl/helpers/t-key' },
-    ],
-  };
+  const keys = inGjsGts(file, {
+    dependenciesInverse: new Map([
+      ['ember-intl', new Set(['t', 'tKey'])],
+      ['ember-intl/helpers/t', new Set(['default'])],
+      ['ember-intl/helpers/t-key', new Set(['default'])],
+      ['my-app/utils/intl', new Set(['t'])],
+    ]),
+  });
 
-  assert.deepStrictEqual(inGjsGts(file, dependencies), ['key02', 'key03']);
+  assert.deepStrictEqual(keys, ['key01', 'key02', 'key03']);
 });
