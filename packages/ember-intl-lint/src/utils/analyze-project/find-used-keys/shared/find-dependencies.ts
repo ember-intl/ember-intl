@@ -1,6 +1,10 @@
 import { AST } from '@codemod-utils/ast-javascript';
 
-import type { Options } from '../../../../types/index.js';
+import type { DependenciesInverse } from '../../../../types/index.js';
+
+export type Data = {
+  dependenciesInverse: DependenciesInverse;
+};
 
 type Decorator = ReturnType<typeof AST.builders.decorator>;
 
@@ -11,42 +15,8 @@ export type Dependencies = {
   };
 };
 
-type DependencyOptionsByKind = Options['config']['lintOptions']['dependencies'];
-
-type ImportNamesByPath = Map<string, Set<string>>;
-
-const cache = new WeakMap<DependencyOptionsByKind, ImportNamesByPath>();
-
-function groupByImportPath(
-  dependencyOptions: DependencyOptionsByKind,
-): ImportNamesByPath {
-  const cached = cache.get(dependencyOptions);
-
-  if (cached) {
-    return cached;
-  }
-
-  const importNamesByPath: ImportNamesByPath = new Map();
-
-  [...dependencyOptions.t, ...dependencyOptions.tKey].forEach(
-    ({ importName, importPath }) => {
-      const importNames = importNamesByPath.get(importPath) ?? new Set();
-
-      importNames.add(importName);
-      importNamesByPath.set(importPath, importNames);
-    },
-  );
-
-  cache.set(dependencyOptions, importNamesByPath);
-
-  return importNamesByPath;
-}
-
-export function findDependencies(
-  file: string,
-  dependencyOptions: DependencyOptionsByKind,
-): Dependencies {
-  const importNamesByPath = groupByImportPath(dependencyOptions);
+export function findDependencies(file: string, data: Data): Dependencies {
+  const { dependenciesInverse } = data;
 
   const dependencies: Dependencies = {
     helpers: new Set(),
@@ -124,7 +94,7 @@ export function findDependencies(
         return false;
       }
 
-      const importNames = importNamesByPath.get(importPath);
+      const importNames = dependenciesInverse.get(importPath);
 
       if (importNames === undefined) {
         return false;

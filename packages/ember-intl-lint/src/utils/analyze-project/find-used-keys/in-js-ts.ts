@@ -1,15 +1,8 @@
-import { getDefaultConfig } from '@ember-intl/utils/config';
+import type { TranslationKey } from '../../../types/index.js';
+import { type Data, findDependencies, inJavascript } from './shared/index.js';
 
-import type { Options, TranslationKey } from '../../../types/index.js';
-import { findDependencies, inJavascript } from './shared/index.js';
-
-const defaultDependencyOptions = getDefaultConfig().lintOptions.dependencies;
-
-export function inJsTs(
-  file: string,
-  dependencyOptions: Options['config']['lintOptions']['dependencies'] = defaultDependencyOptions,
-): TranslationKey[] {
-  const dependencies = findDependencies(file, dependencyOptions);
+export function inJsTs(file: string, data: Data): TranslationKey[] {
+  const dependencies = findDependencies(file, data);
 
   const keys = inJavascript(file, { dependencies });
 
