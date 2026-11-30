@@ -20,7 +20,6 @@ module('Integration | Component | component-from-v1-engine', function (hooks) {
         hbs`
           <ComponentFromV1Engine />
         `,
-        // @ts-expect-error: Property 'visit' is missing in type 'EngineInstance' but required in type 'Owner'
         { owner: this.engine },
       );
 
@@ -38,7 +37,6 @@ module('Integration | Component | component-from-v1-engine', function (hooks) {
         hbs`
           <ComponentFromV1Engine />
         `,
-        // @ts-expect-error: Property 'visit' is missing in type 'EngineInstance' but required in type 'Owner'
         { owner: this.engine },
       );
 
