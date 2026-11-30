@@ -49,7 +49,7 @@
     "test:watch": "concurrently \"pnpm build:test --watch\" && \"pnpm ember-test --server\" --names build,test"
   },
   "dependencies": {
-    "@babel/core": "^7.29.13",
+    "@babel/core": "^7.29.16",
     "ember-auto-import": "^2.13.1",
     "ember-cli-babel": "^8.3.2",
     "ember-cli-htmlbars": "^7.0.1",
@@ -60,7 +60,7 @@
     "@ember-intl/v1-compat": "workspace:*",
     "@ember/legacy-built-in-components": "^0.5.0",
     "@ember/optional-features": "^3.0.0",
-    "@ember/test-helpers": "^5.8.0",
+    "@ember/test-helpers": "^5.8.1",
     "@embroider/test-setup": "^4.0.0",
     "@glimmer/component": "^2.2.1",
     "@glimmer/tracking": "^1.1.2",
@@ -84,18 +84,18 @@
     "ember-engines": "^0.13.1",
     "ember-load-initializers": "^3.0.1",
     "ember-page-title": "^9.1.0",
-    "ember-qunit": "^9.2.0",
+    "ember-qunit": "^9.2.1",
     "ember-resolver": "^13.2.0",
     "ember-source": "~6.12.1",
     "ember-template-imports": "^4.4.0",
     "ember-testem": "^1.0.0",
-    "eslint": "^10.15.0",
+    "eslint": "^10.16.0",
     "loader.js": "^4.7.0",
     "prettier": "^3.10.1",
     "qunit": "^3.0.0",
     "qunit-dom": "^3.6.0",
     "typescript": "^6.0.3",
-    "webpack": "^5.112.2"
+    "webpack": "^5.113.0"
   },
   "peerDependencies": {
     "ember-engines": "^0.13.0",
