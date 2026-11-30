@@ -6,4 +6,4 @@
 "@ember-intl/vite": patch
 ---
 
-Added `lintOptions.dependencies` to recognize translation functions other than ember-intl's `t` and `tKey`
+Allowed @ember-intl/lint to account for custom t and tKey functions
