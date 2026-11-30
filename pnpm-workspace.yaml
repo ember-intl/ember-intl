@@ -15,7 +15,6 @@ minimumReleaseAgeExclude:
   - "@codemod-utils/*"
   - "@ijlee2-frontend-configs/*"
   - "ember-testem"
-  - type-fest@6.0.1
 
 overrides:
   ember-cli-htmlbars: ^7.0.1
