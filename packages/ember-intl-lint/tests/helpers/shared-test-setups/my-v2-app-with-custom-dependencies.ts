@@ -4,7 +4,7 @@ import type { CodemodOptions, Options } from '../../../src/types/index.js';
 
 const codemodOptions: CodemodOptions = {
   fix: false,
-  projectRoot: 'tmp/my-v2-app-with-dependencies',
+  projectRoot: 'tmp/my-v2-app-with-custom-dependencies',
 };
 
 const options: Options = {
@@ -17,7 +17,7 @@ const options: Options = {
     },
   }),
   fix: false,
-  projectRoot: 'tmp/my-v2-app-with-dependencies',
+  projectRoot: 'tmp/my-v2-app-with-custom-dependencies',
   src: 'app',
 };
 

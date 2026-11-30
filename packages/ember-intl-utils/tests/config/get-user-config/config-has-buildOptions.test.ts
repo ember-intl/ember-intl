@@ -17,7 +17,7 @@ test('src | config | get-user-config > config has buildOptions', async function 
   };
 
   const projectRoot =
-    'tmp/utils/config/get-user-config/config-has-buildOptions-translationsDir';
+    'tmp/utils/config/get-user-config/config-has-buildOptions';
 
   loadFixture(inputProject, { projectRoot });
 

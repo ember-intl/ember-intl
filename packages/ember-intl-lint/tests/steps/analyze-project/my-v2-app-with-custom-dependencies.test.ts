@@ -1,13 +1,13 @@
 import { assert, loadFixture, test } from '@codemod-utils/tests';
 
 import { analyzeProject } from '../../../src/steps/index.js';
-import { inputProject } from '../../fixtures/my-v2-app-with-dependencies/index.js';
+import { inputProject } from '../../fixtures/my-v2-app-with-custom-dependencies/index.js';
 import {
   codemodOptions,
   options,
-} from '../../helpers/shared-test-setups/my-v2-app-with-dependencies.js';
+} from '../../helpers/shared-test-setups/my-v2-app-with-custom-dependencies.js';
 
-test('steps | analyze-project > my-v2-app-with-dependencies', async function () {
+test('steps | analyze-project > my-v2-app-with-custom-dependencies', async function () {
   loadFixture(inputProject, codemodOptions);
 
   const project = await analyzeProject(options);

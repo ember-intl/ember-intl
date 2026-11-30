@@ -2,7 +2,7 @@ import { assert, loadFixture, normalizeFile, test } from '@codemod-utils/tests';
 
 import { getUserConfig } from '../../../src/config.js';
 
-test('src | config | get-user-config > config has unknown dependencies', async function () {
+test('src | config | get-user-config > config has unknown lint dependencies', async function () {
   const inputProject = {
     'ember-intl.config.mjs': normalizeFile([
       `export default {`,
@@ -17,7 +17,7 @@ test('src | config | get-user-config > config has unknown dependencies', async f
   };
 
   const projectRoot =
-    'tmp/utils/config/get-user-config/config-has-unknown-dependencies';
+    'tmp/utils/config/get-user-config/config-has-unknown-lint-dependencies';
 
   loadFixture(inputProject, { projectRoot });
 
