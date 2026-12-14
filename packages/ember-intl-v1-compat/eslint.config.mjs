@@ -1,4 +1,4 @@
-import baseConfiguration from '@shared-configs/eslint-config-ember/v1-addon';
+import baseConfiguration from '@shared-configs/eslint-ember/v1-addon';
 import globals from 'globals';
 
 export default [

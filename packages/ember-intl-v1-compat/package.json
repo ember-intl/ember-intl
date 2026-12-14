@@ -49,7 +49,7 @@
     "@embroider/test-setup": "^4.0.0",
     "@glimmer/component": "^2.2.1",
     "@glimmer/tracking": "^1.1.2",
-    "@shared-configs/eslint-config-ember": "workspace:*",
+    "@shared-configs/eslint-ember": "workspace:*",
     "@shared-configs/prettier": "workspace:*",
     "@shared-configs/testem": "workspace:*",
     "concurrently": "^10.1.0",

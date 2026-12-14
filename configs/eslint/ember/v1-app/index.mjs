@@ -1,1 +1,1 @@
-export { default } from '@ijlee2-frontend-configs/eslint-config-ember/v1-app';
+export { default } from '@ijlee2-frontend-configs/eslint-ember/v1-app';

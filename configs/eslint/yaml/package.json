@@ -1,5 +1,5 @@
 {
-  "name": "@shared-configs/eslint-config-yaml",
+  "name": "@shared-configs/eslint-yaml",
   "version": "0.0.0",
   "private": true,
   "description": "Configuration for YAML",
@@ -22,7 +22,7 @@
     "eslint-plugin-yml": "^3.10.1"
   },
   "devDependencies": {
-    "@shared-configs/eslint-config-node": "workspace:*",
+    "@shared-configs/eslint-node": "workspace:*",
     "@shared-configs/prettier": "workspace:*",
     "concurrently": "^10.1.0",
     "eslint": "^10.17.0",

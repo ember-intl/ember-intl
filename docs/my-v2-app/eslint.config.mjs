@@ -1,4 +1,4 @@
-import baseConfiguration from '@shared-configs/eslint-config-ember/v2-app';
-import eslintConfigYaml from '@shared-configs/eslint-config-yaml';
+import baseConfiguration from '@shared-configs/eslint-ember/v2-app';
+import eslintConfigYaml from '@shared-configs/eslint-yaml';
 
 export default [...baseConfiguration, ...eslintConfigYaml];

@@ -69,7 +69,7 @@
     "@glint/ember-tsc": "^1.14.6",
     "@glint/template": "^1.11.2",
     "@rollup/plugin-babel": "^7.2.1",
-    "@shared-configs/eslint-config-ember": "workspace:*",
+    "@shared-configs/eslint-ember": "workspace:*",
     "@shared-configs/prettier": "workspace:*",
     "@shared-configs/typescript": "workspace:*",
     "babel-plugin-ember-template-compilation": "^4.0.2",

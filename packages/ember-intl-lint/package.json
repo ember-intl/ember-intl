@@ -51,7 +51,7 @@
   },
   "devDependencies": {
     "@codemod-utils/tests": "^3.6.1",
-    "@shared-configs/eslint-config-node": "workspace:*",
+    "@shared-configs/eslint-node": "workspace:*",
     "@shared-configs/prettier": "workspace:*",
     "@shared-configs/typescript": "workspace:*",
     "@types/node": "^22.20.8",

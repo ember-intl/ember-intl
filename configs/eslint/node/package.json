@@ -1,5 +1,5 @@
 {
-  "name": "@shared-configs/eslint-config-node",
+  "name": "@shared-configs/eslint-node",
   "version": "0.0.0",
   "private": true,
   "description": "Configuration for eslint (Node)",
@@ -22,7 +22,7 @@
     "lint:js:fix": "eslint . --fix"
   },
   "dependencies": {
-    "@ijlee2-frontend-configs/eslint-config-node": "^4.10.2"
+    "@ijlee2-frontend-configs/eslint-node": "^4.11.2"
   },
   "devDependencies": {
     "@shared-configs/prettier": "workspace:*",
