@@ -27,5 +27,10 @@ export type UserConfig = Partial<{
     dependencies: Partial<Record<Dependency, DependencyOptions[]>>;
     rules: Partial<Config['lintOptions']['rules']>;
   }>;
+  /**
+   * @deprecated
+   *
+   * End-users should use `lintOptions.rules`.
+   */
   lintRules: Partial<LintRules>;
 }>;
