@@ -212,9 +212,8 @@ jobs:
     timeout-minutes: 5
     # Only run on pushes to the main branch (i.e. ignore pull requests)
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    # One deployment at a time. Cancel a deploy that is stuck when a newer push lands.
     concurrency:
-      cancel-in-progress: true
+      cancel-in-progress: false
       group: pages
     environment:
       name: github-pages
