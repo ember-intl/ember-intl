@@ -1,4 +1,4 @@
-import baseConfiguration from '@shared-configs/eslint-config-node/typescript';
+import baseConfiguration from '@shared-configs/eslint-node/typescript';
 
 export default [
   ...baseConfiguration,
