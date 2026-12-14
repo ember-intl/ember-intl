@@ -12,10 +12,10 @@ import {
 import type { Options } from '../../../types/index.js';
 
 const latestVersions = {
-  '@ember-intl/lint': '^2.5.0',
-  '@ember-intl/v1-compat': '^2.0.8',
-  '@ember-intl/vite': '^2.3.1',
-  'ember-intl': '^9.4.2',
+  '@ember-intl/lint': '^2.5.1',
+  '@ember-intl/v1-compat': '^2.0.9',
+  '@ember-intl/vite': '^2.3.2',
+  'ember-intl': '^9.4.3',
 } as const;
 
 function updateDependencies(packageJson: PackageJson, options: Options): void {
