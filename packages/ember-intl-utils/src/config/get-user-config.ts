@@ -6,6 +6,13 @@ import { findUserConfig } from './find-user-config.js';
 import { getDefaultConfig } from './get-default-config.js';
 import type { UserConfig } from './types.js';
 
+/**
+ * @deprecated
+ *
+ * The only check that will remain is `userConfig === undefined`.
+ * End-users should use `defineConfig` or the type `Config` from `ember-intl`
+ * to check their configuration.
+ */
 function validate(
   userConfig: undefined | UserConfig,
 ): asserts userConfig is UserConfig {
