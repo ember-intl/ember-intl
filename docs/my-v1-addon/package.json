@@ -1,6 +1,6 @@
 {
   "name": "my-v1-addon",
-  "version": "1.8.8",
+  "version": "1.8.9",
   "private": true,
   "description": "A v1 addon with ember-intl",
   "keywords": [

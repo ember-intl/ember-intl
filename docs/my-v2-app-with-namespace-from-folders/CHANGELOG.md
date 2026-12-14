@@ -1,5 +1,11 @@
 # my-v2-app-with-namespace-from-folders
 
+## 1.10.9
+
+### Patch Changes
+
+- [#2248](https://github.com/ember-intl/ember-intl/pull/2248) Updated dependencies ([@ijlee2](https://github.com/ijlee2))
+
 ## 1.10.8
 
 ### Patch Changes

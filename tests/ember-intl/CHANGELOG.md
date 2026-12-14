@@ -1,5 +1,11 @@
 # test-app-for-ember-intl
 
+## 2.11.2
+
+### Patch Changes
+
+- [#2248](https://github.com/ember-intl/ember-intl/pull/2248) Updated dependencies ([@ijlee2](https://github.com/ijlee2))
+
 ## 2.11.1
 
 ### Patch Changes

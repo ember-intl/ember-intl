@@ -1,5 +1,12 @@
 # ember-intl
 
+## 9.4.3
+
+### Patch Changes
+
+- [#2249](https://github.com/ember-intl/ember-intl/pull/2249) Deprecated UserConfig.lintRules and runtime validations ([@ijlee2](https://github.com/ijlee2))
+- [#2248](https://github.com/ember-intl/ember-intl/pull/2248) Updated dependencies ([@ijlee2](https://github.com/ijlee2))
+
 ## 9.4.2
 
 ### Patch Changes
